@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Online Quiz Maker</title>
+        <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #c9f0ec, #e8fffb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .quiz-card {
+      background: #e6fffb;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .progress {
+      height: 6px;
+      background: #d0ece7;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .progress-bar {
+      width: 60%;
+      height: 100%;
+      background: #00bfa6;
+    }
+
+    .question-count {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .option {
+      background: #ffffff;
+      border: 2px solid #d9f2ee;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #f0fffd;
+    }
+
+    .option.selected {
+      background: #00bfa6;
+      color: #fff;
+      border-color: #00bfa6;
+    }
+
+    .option span {
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px) {
+      .question {
+        font-size: 14px;
+      }
+    }
+  </style>
+    </head>
+    <body>
+        <div class="quiz-card">
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+            <div class="question-count">Question 6/13</div>
+
+            <div class="question">
+                HAVE YOU PRACTICED SPORT OR ANY PHYSICAL ACTIVITY OUT OF YOUR
+                WORKING HOURS AT LEAST 30 MIN OR MORE DURING THE LAST MONTH?
+            </div>
+
+            <div class="option" onclick="selectOption(this)">
+                <span>A</span> 3 times or more per week
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <span>B</span> 1 or 2 times per week
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <span>C</span> Less than 4 times per month
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <span>D</span> I don't practise sport during the month
+            </div>
+        </div>
+
+        <script>
+    function selectOption(el) {
+      document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+  </script>
+    </body>
+</html>
